@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>マンション管理規約、新法に合ってる？ 理事長向け3分チェック｜理事長ノート（仮）</title>
+<meta name="description" content="2026年4月施行の改正区分所有法に向けて、管理規約の見直しを検討すべき点を、選択式の4問で確認できます。規約ファイルのアップロードは不要です。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <p><span class="badge">理事長ノート（仮）／検証中の試作版</span></p>
+  <h1>マンション管理規約、新法に合ってる？<br>理事長向け3分チェック</h1>
+  <p class="lead">2026年4月施行の改正区分所有法で、総会の決め方が変わりました。手元の規約を見ながら選択式の質問に答えると、見直しを検討すべき点が分かります。規約ファイルのアップロードは要りません。</p>
+  <p><a class="btn" href="check.html">チェックを始める（無料・約3分）</a></p>
+
+  <h2>こんな方へ</h2>
+  <ul>
+    <li>輪番で理事長になり、規約の見直しを任された方</li>
+    <li>何から手をつければよいか分からない方</li>
+    <li>管理会社や専門家に相談する前に、自分で状況をつかみたい方</li>
+  </ul>
+
+  <h2>確認できる4項目</h2>
+  <ol>
+    <li>総会の定足数（規約変更などの特別決議）</li>
+    <li>特別決議の賛成要件</li>
+    <li>招集通知に書く内容（議案の要領）</li>
+    <li>緊急に総会を開くときの招集期間</li>
+  </ol>
+  <p class="hint">民泊への対応など、改正が「望ましい」とされる項目は、この試作版では扱いません。</p>
+
+  <h2>使い方</h2>
+  <ol>
+    <li>手元の管理規約を開く。</li>
+    <li>4問の選択式に答える（約3分）。</li>
+    <li>「要確認」の項目と、根拠になる公的資料へのリンクを見る。</li>
+  </ol>
+
+  <h2>次の機能の事前登録</h2>
+  <div class="panel">
+    <p>理事会に出せる説明資料や、次の理事長に渡す引き継ぎメモを準備中です。公開をお知らせしますので、ご希望の方はアンケートに答えて、メールアドレスを登録してください。登録しなくても、チェックは使えます。</p>
+    <p><a id="form-link" class="btn secondary" href="#">アンケート・事前登録（約1分）</a></p>
+  </div>
+
+  <div class="disclaimer">
+    <p><strong>免責</strong>　このサイトは法的な助言ではありません。結果は、見直しを検討すべき点の目安です。規約の改正は総会で決め、必要に応じて弁護士やマンション管理士にご相談ください。</p>
+    <p><strong>プライバシー</strong>　取得するのは、メールアドレスとアンケートの回答だけです。規約の内容は受け取りません。利用目的は、公開のお知らせと、サービス改善のための集計です。第三者には提供しません。削除のご依頼は、アンケート・事前登録のフォームからお知らせください。</p>
+  </div>
+</main>
+<script src="config.js"></script>
+<script>
+  (function () {
+    var a = document.getElementById("form-link");
+    var url = (window.RIJICHO_CONFIG || {}).FORM_URL;
+    if (url) { a.href = url; a.target = "_blank"; a.rel = "noopener"; }
+    else { a.removeAttribute("href"); a.setAttribute("aria-disabled", "true"); a.textContent = "アンケート・事前登録（準備中）"; }
+  })();
+</script>
+</body>
+</html>
