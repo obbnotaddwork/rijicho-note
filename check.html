@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3分チェック｜理事長ノート（仮）</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <p><a href="index.html">← トップへ</a></p>
+  <h1>管理規約の3分チェック</h1>
+  <p class="lead">手元の管理規約を開いて、4つの質問に答えてください。「条文のヒント」は、標準管理規約に沿った規約の場合の目安です。</p>
+
+  <form id="form" novalidate>
+    <div id="questions"></div>
+    <p id="error" class="error" role="alert" hidden>答えていない質問があります。</p>
+    <p><button type="submit" class="btn">結果を見る</button></p>
+  </form>
+
+  <section id="result" aria-live="polite" hidden>
+    <h2>結果</h2>
+    <p id="summary"></p>
+    <div id="items"></div>
+
+    <div class="panel">
+      <p>理事会に出せる説明資料や、引き継ぎメモを準備中です。公開のお知らせを希望する方は、アンケートに答えてください（約1分）。</p>
+      <p><a id="form-link" class="btn secondary" href="#">アンケート・事前登録</a></p>
+    </div>
+    <p><button type="button" id="retry" class="btn secondary">やり直す</button></p>
+  </section>
+
+  <div class="disclaimer">
+    <p><strong>免責</strong>　このサイトは法的な助言ではありません。結果は、見直しを検討すべき点の目安です。「問題なし」は、この項目で確認すべき点が見つからなかったという意味で、法的に問題がないことを示すものではありません。規約の改正は総会で決め、必要に応じて弁護士やマンション管理士にご相談ください。</p>
+    <p>回答の内容はこの端末の中だけで処理され、送信されません。</p>
+  </div>
+</main>
+<script src="config.js"></script>
+<script src="rules.js"></script>
+<script>
+(function () {
+  var R = window.RIJICHO_RULES;
+  var qWrap = document.getElementById("questions");
+  var form = document.getElementById("form");
+  var err = document.getElementById("error");
+  var resultSec = document.getElementById("result");
+
+  function el(tag, attrs, text) {
+    var e = document.createElement(tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) { e.setAttribute(k, attrs[k]); });
+    if (text) e.textContent = text;
+    return e;
+  }
+
+  R.RULES.forEach(function (rule, i) {
+    var fs = el("fieldset");
+    fs.appendChild(el("legend", null, "問" + (i + 1) + "　" + rule.title));
+    fs.appendChild(el("p", null, rule.question));
+    fs.appendChild(el("p", { "class": "hint" }, "条文のヒント：" + rule.hint));
+    rule.options.forEach(function (opt, j) {
+      var label = el("label", { "class": "option" });
+      var input = el("input", { type: "radio", name: rule.id, value: String(j) });
+      label.appendChild(input);
+      label.appendChild(document.createTextNode(opt.label));
+      fs.appendChild(label);
+    });
+    qWrap.appendChild(fs);
+  });
+
+  var formLink = document.getElementById("form-link");
+  var url = (window.RIJICHO_CONFIG || {}).FORM_URL;
+  if (url) { formLink.href = url; formLink.target = "_blank"; formLink.rel = "noopener"; }
+  else { formLink.removeAttribute("href"); formLink.setAttribute("aria-disabled", "true"); formLink.textContent = "アンケート・事前登録（準備中）"; }
+
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var answers = {};
+    var missing = false;
+    R.RULES.forEach(function (rule) {
+      var picked = form.querySelector('input[name="' + rule.id + '"]:checked');
+      if (picked) answers[rule.id] = Number(picked.value); else missing = true;
+    });
+    if (missing) { err.hidden = false; return; }
+    err.hidden = true;
+
+    var results = R.evaluate(answers);
+    var items = document.getElementById("items");
+    items.textContent = "";
+    var n = 0;
+    results.forEach(function (r) {
+      if (r.result === "check") n++;
+      var box = el("div", { "class": "result " + r.result });
+      var h = el("h3");
+      h.appendChild(el("span", { "class": "tag" }, "【" + R.LABELS[r.result] + "】"));
+      h.appendChild(document.createTextNode(r.rule.title));
+      box.appendChild(h);
+      box.appendChild(el("p", null, "あなたの選択：" + (r.option ? r.option.label : "未選択")));
+      box.appendChild(el("p", null, R.MESSAGES[r.result]));
+      if (r.result === "check") box.appendChild(el("p", null, r.rule.checkNote));
+      var src = el("p", { "class": "sources" }, "根拠資料：");
+      r.rule.sources.forEach(function (s, k) {
+        if (k > 0) src.appendChild(document.createTextNode("、"));
+        var a = el("a", { href: s.url, target: "_blank", rel: "noopener" }, s.label);
+        src.appendChild(a);
+      });
+      box.appendChild(src);
+      items.appendChild(box);
+    });
+    document.getElementById("summary").textContent =
+      "4項目のうち、「要確認」は" + n + "項目でした。";
+    form.hidden = true;
+    resultSec.hidden = false;
+    resultSec.scrollIntoView({ behavior: "smooth" });
+  });
+
+  document.getElementById("retry").addEventListener("click", function () {
+    form.reset();
+    form.hidden = false;
+    resultSec.hidden = true;
+    window.scrollTo(0, 0);
+  });
+})();
+</script>
+</body>
+</html>
